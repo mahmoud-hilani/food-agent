@@ -178,7 +178,7 @@ def scrape_all_menus(driver, restaurants_list, output_csv):
     print("\nتم إتمام جميع المهام! البيانات جاهزة في restaurants.csv و meals.csv")
 
 def main():
-    start_url = "https://www.talabat.com/ar/uae/restaurants/1252/business-bay?cuisine=%D8%A8%D8%B1%D8%AC%D8%B1"
+    start_url = "https://www.talabat.com/uae/restaurants/1252/business-bay?cuisine=%D8%A8%D8%B1%D8%AC%D8%B1"
     
     options = webdriver.ChromeOptions()
     # options.add_argument('--headless=new')
@@ -186,11 +186,11 @@ def main():
     
     try:
         # 1. جمع قائمة المطاعم وحفظها في restaurants.csv
-        restaurants_list = scrape_all_restaurants(driver, start_url, "restaurants.csv")
+        restaurants_list = scrape_all_restaurants(driver, start_url, "enrestaurants.csv")
         
         # 2. المرور على جميع الراوبط واستخراج المنيوهات في meals.csv
         if restaurants_list:
-            scrape_all_menus(driver, restaurants_list, "meals.csv")
+            scrape_all_menus(driver, restaurants_list, "enmeals.csv")
         else:
             print("لم يتم استخراج أي مطاعم في المرحلة الأولى.")
             

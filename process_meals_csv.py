@@ -316,6 +316,7 @@ class MealsProcessor:
             print(f"   السعر: {meal['price']} درهم")
             print(f"   التقييم: {meal['rating']} ⭐")
             print(f"   عدد التقييمات: {meal['reviews_count']}")
+            print(f"   الـ Score: {meal['score']}")
         
         print("\n" + "=" * 80)
 
