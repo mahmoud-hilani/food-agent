@@ -1,0 +1,82 @@
+id,Column,Expected,Found,Value
+7ac53e8a-5269-4941-9ba9-ddb743ca97e5,Category_AR,Arabic,English,MARGARITA
+7a6708e8-e7ad-4c74-b55b-b2b62c172d1b,Meal_Name_AR,Arabic,English,Mix Grill Meal
+12f673ec-a9da-48e6-863e-bf4b3664ab95,Category_AR,Arabic,English,Kids mea
+b6b8866e-291b-41db-8adb-78487ba90065,Category_AR,Arabic,English,Kids mea
+240eface-8037-4c33-b309-a35e93a9361d,Category_AR,Arabic,English,Kids mea
+a76884aa-4d3d-4eaf-9052-3be63c502274,Category_AR,Arabic,English,Kids mea
+4259b888-fc69-4d89-996d-fb58c26c1aed,Meal_Name_AR,Arabic,English,Molokhia meal with roasted chicken and chips
+6e4288e6-b8f9-41c1-9a82-0e53a81b7574,Meal_Name_AR,Arabic,English,MD1090281
+a7aadb34-ef83-43d9-aba6-e321774aa045,Description_AR,Arabic,English,Tadjine chiken with potato and hummus
+a7aadb34-ef83-43d9-aba6-e321774aa045,Description_EN,English,Arabic,طاجين دجاج بالبطاطس والحمص
+d737c173-ccaf-4dc5-b2bd-c0b66bc3adc2,Description_AR,Arabic,English,"Dallil nafsak bi afdal combo! Estamta‘ bi burger khasna, ma‘ batatis Else al-muqarmasha wa mashroob m‘ashsh, akmal wajba li wahed mit‘amla khas ‘ashanak."
+8c4af70a-f34d-448f-bb9c-84f499005f94,Description_AR,Arabic,English,Ikhtiyar mumtaz lil mushtaraka! Yadman saj‘ain ra’isiyeen ma‘ al-mazaat wal mashroobat – mumtaz lil azwag aw al-asdiqa illi yebghon yistamti‘on bi wajba latheetha ma‘ ba‘dh.
+3ae777af-bb70-40a4-b24f-a11406ba0af4,Description_AR,Arabic,English,"Wajba kbeerah w mkhafya, mumtazah lilmusharaka ma‘ al-‘a’ila kullaha. Teshtamil ‘ala majmoo‘ah min ash-ha anwa‘ at-ta‘am al-mashhoora ‘indna, bi si‘r mumtaz w qeemah raheeba."
+301b8424-1892-4fe8-9994-58214dddf160,Description_AR,Arabic,English,"Grilled Halloumi, Pesto Sauce, Tomato, Cucumber & Olives."
+758b55a3-1f4e-4837-b2b1-a0c028872db4,Description_AR,Arabic,English,"Grilled Halloumi, Mozzarella and Swiss Cheese."
+6f44fb35-7926-4c31-ad82-1be4a9b57a80,Description_AR,Arabic,English,"Grilled Chicken Breast, Iceberg Lettuce, Mango, Raisins and Shredded Carrot, Served with Honey Mustard Dressing."
+3f0e7e5e-1b7b-42a7-96f6-47a165c81ddb,Description_AR,Arabic,English,Beef burger - + extra + cutlet fries
+3f0e7e5e-1b7b-42a7-96f6-47a165c81ddb,Description_EN,English,Arabic,برغر لحم - + اكسترا +  بطاطا شرحات
+93085f8e-bdfd-4a95-8116-6c5ec9d0c75c,Description_AR,Arabic,English,Soft drink
+93085f8e-bdfd-4a95-8116-6c5ec9d0c75c,Description_EN,English,Arabic,مشروب غازي
+7ed1b0d6-b6d7-4b85-8d1d-5138c1bbe16f,Category_AR,Arabic,English,FRIES
+a2640be8-ee20-4123-8c7c-9cef751ebe7d,Category_AR,Arabic,English,AEPW - Wraps
+232fccfd-5d7a-4de2-baf1-60b24bbc050a,Category_AR,Arabic,English,AEPW - Wraps
+0bf56b49-2d5a-4146-af21-77baaafaa053,Category_AR,Arabic,English,AEPW - Wraps
+4ebf4095-8009-4f3a-bb01-ba4ec71243dd,Description_AR,Arabic,English,"Seafood pasta linguine pasta, with homemade sauce mussels, shrimp, calamari rings, parmesan cheese slices lemon with butter garlic bread"
+4ebf4095-8009-4f3a-bb01-ba4ec71243dd,Description_EN,English,Arabic,باستا المأكولات البحرية باستا اللينجويني مع صلصة منزلية بلح البحر، روبيان، حلقات حبار، شرائح جبن بارميزان ليمون مع خبز بالزبدة والثوم
+0ef58145-8cd8-494e-81c3-2fd062b2c7d0,Description_AR,Arabic,English,Ketchup
+0ef58145-8cd8-494e-81c3-2fd062b2c7d0,Description_EN,English,Arabic,كاتشب
+ddba5a81-5572-437f-905e-4efc9e32d78c,Category_AR,Arabic,English,MEAL BOX
+e922f46a-1290-42fa-9662-9b9c730da1a4,Category_AR,Arabic,English,MEAL BOX
+0b5e962c-b567-487d-ad4d-0852a600a500,Category_AR,Arabic,English,MEAL BOX
+b216d5c8-4e31-4224-a828-cbe10156bacb,Meal_Name_AR,Arabic,English,50x50
+e7c82b46-74ba-426a-a15f-0e574e212802,Category_AR,Arabic,English,Newly Added Specials
+596c9ad9-e5af-4866-b830-2889b6f4c092,Category_AR,Arabic,English,Newly Added Specials
+fb3ff3f6-f54d-472c-8ead-7e847bad01f1,Category_AR,Arabic,English,Roti And Paratha Rolls
+48c64cd6-ecb2-4ed1-af67-24884c69f631,Category_AR,Arabic,English,Roti And Paratha Rolls
+a36e7157-511d-4c54-93f7-9614d5902c0f,Category_AR,Arabic,English,Roti And Paratha Rolls
+b6651cfa-c7a4-4a2f-bebb-b0320732bf5b,Category_AR,Arabic,English,Roti And Paratha Rolls
+024ebf65-12da-4050-abb9-de2c5b36d3d9,Category_AR,Arabic,English,Roti And Paratha Rolls
+8d28da59-9487-4982-aed3-646e81039c81,Category_AR,Arabic,English,Roti And Paratha Rolls
+b145a15f-30db-4775-abca-6a1d41988ebd,Description_AR,Arabic,English,fried until crispy.
+63ca4504-0df0-427f-8177-65e5d1494654,Meal_Name_AR,Arabic,English,Yalanji 6 Pieces
+63ca4504-0df0-427f-8177-65e5d1494654,Meal_Name_EN,English,Arabic,يالنجي 6 حبات
+d24830f3-c293-416e-aa2b-86a04287deaa,Category_AR,Arabic,English,🍲 Soups
+c2f343da-f3ef-4e6b-8600-80cebdb01b06,Category_AR,Arabic,English,🍲 Soups
+fe5dc834-9db9-421a-94af-5d2bbc3f2a3b,Category_AR,Arabic,English,🍲 Soups
+5d9b7be3-b1b8-430e-82a0-13951154a0a3,Category_AR,Arabic,English,🍲 Soups
+c63a39d5-713c-43c3-a640-1648e5e6dcdd,Category_AR,Arabic,English,🍲 Soups
+3e114ef2-bca8-4780-b208-60587ef27f60,Category_AR,Arabic,English,🍲 Soups
+e0667075-09b9-4a21-b3f1-ac16ac2d4978,Category_AR,Arabic,English,🍲 Soups
+f20a5a32-f0b0-4d42-aa28-baf6cb27957d,Category_AR,Arabic,English,🍲 Soups
+c1a33826-c8a8-48d5-9478-c4d096e3d80c,Category_AR,Arabic,English,🍲 Soups
+d80bc7dd-f724-43d0-86b3-2cc10ac97889,Category_AR,Arabic,English,Iced Coffee
+6e2eaf87-be89-40bc-a819-961baeb93e57,Category_AR,Arabic,English,Iced Coffee
+ca806e13-a2f7-4d37-800b-5dcf2e4f04e4,Category_AR,Arabic,English,Iced Coffee
+22988e60-0d8a-4070-a17d-c84ba83ca923,Category_AR,Arabic,English,Iced Coffee
+b0ac0500-7f73-488c-8384-be0534c9f3d1,Category_AR,Arabic,English,Iced Coffee
+9963a200-f3c1-40d5-aca1-40be2ef323ef,Category_AR,Arabic,English,Mocha Library
+7d931ec2-c5e2-45f5-9811-c5feb53b2746,Category_AR,Arabic,English,Mocha Library
+23541381-154b-41d6-bb5c-d8587e89c6d6,Category_AR,Arabic,English,Chocolate Librar
+f9c17357-15f4-44b3-a450-df3bc9faf4b3,Category_AR,Arabic,English,Chocolate Librar
+e8aa82f0-ca1a-4d34-892c-6ad0241d03e8,Category_AR,Arabic,English,Chocolate Librar
+655393b0-8281-4b7c-9868-e2487d6d462d,Category_AR,Arabic,English,Frappes and Milk Shake
+c75dc08a-9ece-4d29-a0fd-f8e80bb024d4,Category_AR,Arabic,English,Frappes and Milk Shake
+422d901f-2dc0-4933-938b-f281b4414441,Category_AR,Arabic,English,Frappes and Milk Shake
+660fe06b-f549-4858-bcd4-d795df5daec6,Category_AR,Arabic,English,Frappes and Milk Shake
+02660019-5da6-4c3a-913b-25a723ecb39c,Category_AR,Arabic,English,Frappes and Milk Shake
+08923e7d-ae7d-4a3e-8c4e-f8475d84e5fc,Category_AR,Arabic,English,Smoothie [Vegan & Lactose-Free]
+a70b06d4-9dec-4cad-9577-38ee60ee5d4a,Category_AR,Arabic,English,Smoothie [Vegan & Lactose-Free]
+9e329d51-ec85-4945-b57f-8fc0a9301dfe,Description_AR,Arabic,English,"5pcs Fried wings tossed in Bbq sauce with crispy onion, spring onion on top and herb mayo"
+9e329d51-ec85-4945-b57f-8fc0a9301dfe,Description_EN,English,Arabic,5 قطع اجنحة مقلية في صلصة الباربيكيو مع البصل المقرمش ، البصل الاخضر والمايونيز بالاعشاب
+26ae792d-4bef-4308-bf15-b9fa67746343,Description_AR,Arabic,English,"12 fried thighs, 4 pieces of berries or french fries, 4 bread, 4 special sauce and 4 cans."
+d1298112-519f-48f2-a820-359d8ebc77c1,Description_AR,Arabic,English,Sparkling water
+1d13d2b5-de1a-4b31-baab-8a528f1837e8,Description_EN,English,Arabic,قطعة دجاج مشوية طرية متبلة تقدم على كيزر طري مع توبينج طازجة
+4dc84b67-094a-4f80-aa8c-e6547607b143,Description_AR,Arabic,English,2-pc burgersteak with rice and drink
+5f441cd8-406d-43ed-b4fc-b70c6a6810b8,Description_AR,Arabic,English,Plain or garlic.
+c0f91d95-cbc6-4147-abe2-6b57fb75d9b6,Description_AR,Arabic,English,"Made with freshly shredded cabbage, mixed with a tangy mayonnaise-based dressing, perfect for adding a crisp and refreshing touch to any meal."
+0e21fc0b-7a9d-4b45-b16e-82eebc384ba0,Category_AR,Arabic,English,MA
+4fabf49e-9f47-49d9-8b8a-f16b41ae172b,Category_AR,Arabic,English,MA
+aa3697af-db36-4e33-80b9-a2e1ff4a252a,Meal_Name_AR,Arabic,English,Iced American
+aa3697af-db36-4e33-80b9-a2e1ff4a252a,Meal_Name_EN,English,Arabic,أمريكانو مثلج
