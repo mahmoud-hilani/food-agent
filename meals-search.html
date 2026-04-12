@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meals — Hybrid Search</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f7f6f2;
+      --bg2: #eeecea;
+      --bg3: #e5e3de;
+      --surface: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --border2: rgba(0, 0, 0, 0.14);
+      --text: #1a1a18;
+      --text2: #6b6a64;
+      --text3: #a8a7a0;
+      --ink: #0f0f0d;
+      --accent: #c8502a;
+      --accent2: #e8784f;
+      --teal: #2a7a6a;
+      --amber: #c07820;
+      --mono: 'JetBrains Mono', monospace;
+      --arabic: 'Tajawal', sans-serif;
+      --r: 10px;
+      --r2: 16px;
+    }
+
+    body {
+      font-family: var(--arabic);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+    }
+
+    @media(max-width:800px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── sidebar ── */
+    .sidebar {
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text3);
+      font-family: var(--mono);
+    }
+
+    /* search input */
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: var(--r);
+      padding: 10px 40px 10px 12px;
+      font-family: var(--arabic);
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 80, 42, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text3);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    /* section label */
+    .s-label {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .s-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: var(--text2);
+      cursor: pointer;
+      font-family: var(--arabic);
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      background: var(--bg3);
+      border-color: var(--border2);
+      color: var(--text);
+    }
+
+    /* slider control */
+    .ctrl-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ctrl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .ctrl-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ctrl-val {
+      font-size: 13px;
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(200, 80, 42, 0.08);
+      padding: 1px 8px;
+      border-radius: 4px;
+    }
+
+    .ctrl-val.teal {
+      color: var(--teal);
+      background: rgba(42, 122, 106, 0.08);
+    }
+
+    input[type=range] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 3px;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+      background: var(--bg3);
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+    }
+
+    .range-semantic::-webkit-slider-runnable-track {
+      background: linear-gradient(to left, var(--accent2) 0%, var(--bg3) 100%);
+    }
+
+    .ctrl-hint {
+      font-size: 11px;
+      color: var(--text3);
+      line-height: 1.5;
+    }
+
+    .ctrl-ends {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text3);
+      font-family: var(--mono);
+    }
+
+    /* search btn */
+    .search-btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: var(--r);
+      font-family: var(--arabic);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .search-btn:hover {
+      background: #2a2a28;
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    .search-btn:disabled {
+      background: var(--bg3);
+      color: var(--text3);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* server config */
+    .config-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .config-row label {
+      font-size: 11px;
+      color: var(--text3);
+      font-family: var(--mono);
+    }
+
+    .config-row input {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text2);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .config-row input:focus {
+      border-color: var(--accent);
+    }
+
+    /* ── main ── */
+    .main {
+      padding: 2.5rem 2rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .topbar-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      font-family: var(--mono);
+    }
+
+    .pill-orange {
+      background: rgba(200, 80, 42, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(200, 80, 42, 0.2);
+    }
+
+    .pill-teal {
+      background: rgba(42, 122, 106, 0.1);
+      color: var(--teal);
+      border: 1px solid rgba(42, 122, 106, 0.2);
+    }
+
+    .pill-gray {
+      background: var(--bg2);
+      color: var(--text2);
+      border: 1px solid var(--border);
+    }
+
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    /* stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: var(--mono);
+    }
+
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    /* grid */
+    .meals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    /* meal card */
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: cardIn 0.35s ease forwards;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .meal-card:hover {
+      border-color: var(--border2);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    @keyframes cardIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: var(--bg2);
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 160px;
+      background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-category {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .card-title-en {
+      font-size: 12px;
+      color: var(--text3);
+      font-weight: 400;
+      margin-top: 1px;
+    }
+
+    .card-restaurant {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .card-footer {
+      padding: 10px 14px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      font-family: var(--mono);
+    }
+
+    .card-price span {
+      font-size: 11px;
+      color: var(--text3);
+      font-weight: 400;
+    }
+
+    /* score badge */
+    .score-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .score-val {
+      font-size: 13px;
+      font-weight: 500;
+      font-family: var(--mono);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .score-bar-mini {
+      width: 48px;
+      height: 3px;
+      background: var(--bg3);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.4s;
+    }
+
+    /* rank badge */
+    .rank-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      font-size: 11px;
+      font-family: var(--mono);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.85;
+    }
+
+    .card-img-wrap {
+      position: relative;
+    }
+
+    /* threshold line on scores */
+    .threshold-note {
+      font-size: 10px;
+      font-family: var(--mono);
+      color: var(--text3);
+    }
+
+    /* empty / loading / error */
+    .state-box {
+      grid-column: 1/-1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 4rem;
+      color: var(--text2);
+      gap: 12px;
+      text-align: center;
+    }
+
+    .state-icon {
+      font-size: 48px;
+      opacity: 0.3;
+    }
+
+    .state-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .state-sub {
+      font-size: 13px;
+      color: var(--text3);
+      max-width: 340px;
+      line-height: 1.6;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--bg3);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .err-box {
+      grid-column: 1/-1;
+      background: #fff3f0;
+      border: 1px solid rgba(200, 80, 42, 0.2);
+      border-radius: var(--r);
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .err-box .err-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .err-box .err-msg {
+      font-size: 12px;
+      color: var(--text2);
+      font-family: var(--mono);
+    }
+
+    /* mode indicator */
+    .mode-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: var(--mono);
+      border: 1px solid;
+      transition: all 0.3s;
+    }
+
+    /* welcome state */
+    .welcome {
+      grid-column: 1/-1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5rem 2rem;
+      gap: 16px;
+      text-align: center;
+    }
+
+    .welcome-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .welcome-sub {
+      font-size: 14px;
+      color: var(--text2);
+      max-width: 380px;
+      line-height: 1.7;
+    }
+
+    .filtered-note {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(200, 80, 42, 0.06);
+      border: 1px solid rgba(200, 80, 42, 0.15);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--accent);
+      font-family: var(--mono);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="layout">
+
+    <!-- ══ SIDEBAR ══ -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🍽</div>
+        <div>
+          <div class="brand-name">Meals Search</div>
+          <div class="brand-sub">bge-m3 · hybrid</div>
+        </div>
+      </div>
+
+      <!-- query -->
+      <div>
+        <div class="s-label">البحث</div>
+        <div class="search-wrap" style="margin-bottom:10px">
+          <input type="text" id="qInput" placeholder="ابحث عن وجبة..." />
+          <span class="search-icon">⌕</span>
+        </div>
+        <div class="chips" id="chipsWrap">
+          <span class="chip" onclick="setQ('دجاج مشوي')">دجاج مشوي</span>
+          <span class="chip" onclick="setQ('وجبة صحية خفيفة')">وجبة صحية</span>
+          <span class="chip" onclick="setQ('بيتزا بالجبن')">بيتزا</span>
+          <span class="chip" onclick="setQ('شاورما لحم')">شاورما</span>
+          <span class="chip" onclick="setQ('برجر كرسبي')">برجر</span>
+          <span class="chip" onclick="setQ('حلويات')">حلويات</span>
+          <span class="chip" onclick="setQ('سلطة')">سلطة</span>
+          <span class="chip" onclick="setQ('مشاوي مشكلة')">مشاوي</span>
+        </div>
+      </div>
+
+      <!-- controls -->
+      <div class="ctrl-block">
+        <div class="s-label">معاملات الهايبرد</div>
+
+        <!-- semantic ratio -->
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <div class="ctrl-title">Semantic Ratio</div>
+            <div class="ctrl-val" id="ratioDisplay">0.70</div>
+          </div>
+          <input type="range" class="range-semantic" id="ratioSlider" min="0" max="1" step="0.05" value="0.7">
+          <div class="ctrl-ends"><span>keyword (0)</span><span>(1) semantic</span></div>
+          <div class="ctrl-hint" id="ratioHint">بحث هجين — يُوازن بين المعنى والكلمة</div>
+        </div>
+
+        <!-- threshold -->
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <div class="ctrl-title">Score Threshold</div>
+            <div class="ctrl-val teal" id="threshDisplay">0.50</div>
+          </div>
+          <input type="range" id="threshSlider" min="0" max="1" step="0.05" value="0.5" style="--accent:var(--teal)">
+          <div class="ctrl-ends"><span>كل النتائج (0)</span><span>دقة عالية (1)</span></div>
+          <div class="ctrl-hint" id="threshHint">يُخفي النتائج أقل من 0.50 سكور</div>
+        </div>
+
+        <!-- limit -->
+        <div class="ctrl-row">
+          <div class="ctrl-head">
+            <div class="ctrl-title">عدد النتائج</div>
+            <div class="ctrl-val" id="limitDisplay">20</div>
+          </div>
+          <input type="range" id="limitSlider" min="5" max="50" step="5" value="20">
+        </div>
+      </div>
+
+      <button class="search-btn" onclick="doSearch()" id="searchBtn">
+        <span id="btnText">بحث</span>
+      </button>
+
+      <!-- server config -->
+      <div>
+        <div class="s-label">الإعدادات</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="config-row">
+            <label>Meilisearch URL</label>
+            <input type="text" id="urlInput" value="http://localhost:7700">
+          </div>
+          <div class="config-row">
+            <label>API Key</label>
+            <input type="text" id="keyInput" placeholder="اختياري">
+          </div>
+          <div class="config-row">
+            <label>Embedder Model</label>
+            <select id="embedderInput" style="background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-family:var(--mono); font-size:11px; color:var(--text2); outline:none; height:32px;">
+              <option value="default">default (Ollama)</option>
+              <!-- Add new embedders here in the future: -->
+              <!-- <option value="openai-embedder">OpenAI (Example)</option> -->
+            </select>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ══ MAIN ══ -->
+    <main class="main">
+      <div class="topbar">
+        <div class="topbar-title" id="pageTitle">وجبات المطاعم</div>
+        <div class="topbar-meta">
+          <span class="pill pill-gray" id="timeDisplay" style="display:none"></span>
+          <span class="mode-indicator pill-orange" id="modeDisplay" style="display:none"></span>
+        </div>
+      </div>
+
+      <div class="stats-row" id="statsRow" style="display:none">
+        <div class="stat-card">
+          <div class="stat-label">نتائج</div>
+          <div class="stat-val" id="statHits">—</div>
+          <div class="stat-sub">من الكل</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">أعلى سكور</div>
+          <div class="stat-val" id="statTop">—</div>
+          <div class="stat-sub" id="statTopName">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">threshold</div>
+          <div class="stat-val" id="statThresh">—</div>
+          <div class="stat-sub" id="statFiltered">—</div>
+        </div>
+      </div>
+
+      <div class="meals-grid" id="grid">
+        <div class="welcome">
+          <div style="font-size:60px">🍽</div>
+          <div class="welcome-title">ابدأ البحث</div>
+          <div class="welcome-sub">اكتب اسم وجبة أو وصفاً، وتحكم في الـ Semantic Ratio والـ Threshold لضبط دقة النتائج.
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // sliders
+    $('ratioSlider').addEventListener('input', e => {
+      const v = parseFloat(e.target.value);
+      $('ratioDisplay').textContent = v.toFixed(2);
+      const hints = ['بحث كلاسيكي — مطابقة حرفية فقط', 'بحث keyword-heavy مع دعم دلالي خفيف', 'بحث هجين — يُوازن بين المعنى والكلمة', 'بحث semantic-heavy مع دعم keyword', 'بحث دلالي خالص — المعنى فقط'];
+      $('ratioHint').textContent = hints[Math.round(v * 4)];
+    });
+
+    $('threshSlider').addEventListener('input', e => {
+      const v = parseFloat(e.target.value);
+      $('threshDisplay').textContent = v.toFixed(2);
+      $('threshHint').textContent = v === 0 ? 'لا فلترة — كل النتائج ظاهرة' : `يُخفي النتائج أقل من ${v.toFixed(2)} سكور`;
+    });
+
+    $('limitSlider').addEventListener('input', e => {
+      $('limitDisplay').textContent = e.target.value;
+    });
+
+    $('qInput').addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    function setQ(q) { $('qInput').value = q; doSearch(); }
+
+    function scoreColor(s) {
+      if (s >= 0.85) return '#2a7a6a';
+      if (s >= 0.65) return '#c07820';
+      return '#c8502a';
+    }
+
+    function emojiForCategory(cat) {
+      if (!cat) return '🍽';
+      const c = cat.toLowerCase();
+      if (c.includes('برج') || c.includes('burger')) return '🍔';
+      if (c.includes('بيتز') || c.includes('pizza')) return '🍕';
+      if (c.includes('دجاج') || c.includes('chicken')) return '🍗';
+      if (c.includes('شاور') || c.includes('shawarma')) return '🌯';
+      if (c.includes('سلط') || c.includes('salad')) return '🥗';
+      if (c.includes('حلو') || c.includes('dessert') || c.includes('sweet')) return '🍰';
+      if (c.includes('مشو') || c.includes('grill')) return '🥩';
+      if (c.includes('سوش') || c.includes('sushi')) return '🍱';
+      if (c.includes('باست') || c.includes('pasta')) return '🍝';
+      if (c.includes('بيض') || c.includes('egg') || c.includes('فطور') || c.includes('break')) return '🍳';
+      if (c.includes('سندو') || c.includes('sando') || c.includes('ساندو')) return '🥪';
+      return '🍽';
+    }
+
+    async function doSearch() {
+      const q = $('qInput').value.trim();
+      if (!q) return;
+
+      const url = $('urlInput').value.trim().replace(/\/$/, '');
+      const key = $('keyInput').value.trim();
+      const embedderName = $('embedderInput').value;
+      const ratio = parseFloat($('ratioSlider').value);
+      const thresh = parseFloat($('threshSlider').value);
+      const limit = parseInt($('limitSlider').value);
+
+      $('searchBtn').disabled = true;
+      $('btnText').textContent = 'جاري البحث...';
+
+      $('grid').innerHTML = `<div class="state-box"><div class="spinner"></div><div class="state-title">بحث عن "${q}"</div></div>`;
+      $('statsRow').style.display = 'none';
+      $('timeDisplay').style.display = 'none';
+      $('modeDisplay').style.display = 'none';
+
+      const headers = { 'Content-Type': 'application/json' };
+      if (key) headers['Authorization'] = `Bearer ${key}`;
+
+      const body = {
+        q,
+        hybrid: { semanticRatio: ratio, embedder: embedderName },
+        limit,
+        showRankingScore: true,
+        attributesToRetrieve: ['*']
+      };
+
+      if (thresh > 0) body.rankingScoreThreshold = thresh;
+
+      try {
+        const t0 = Date.now();
+        const res = await fetch(`${url}/indexes/meals/search`, { method: 'POST', headers, body: JSON.stringify(body) });
+        const ms = Date.now() - t0;
+
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({ message: `HTTP ${res.status}` }));
+          throw new Error(err.message || `HTTP ${res.status}`);
+        }
+
+        const data = await res.json();
+        render(data, ratio, thresh, ms);
+
+      } catch (err) {
+        $('grid').innerHTML = `
+      <div class="err-box">
+        <div class="err-title">تعذّر الاتصال بـ Meilisearch</div>
+        <div class="err-msg">${err.message}</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:8px">${url}/indexes/meals/search</div>
+      </div>`;
+      } finally {
+        $('searchBtn').disabled = false;
+        $('btnText').textContent = 'بحث';
+      }
+    }
+
+    function render(data, ratio, thresh, ms) {
+      const { hits = [], estimatedTotalHits = 0, processingTimeMs } = data;
+      const displayMs = processingTimeMs ?? ms;
+
+      // mode label
+      const modeLabel = ratio === 0 ? 'keyword' : ratio === 1 ? 'semantic' : `hybrid · ${ratio.toFixed(2)}`;
+      $('modeDisplay').textContent = modeLabel;
+      $('modeDisplay').style.display = 'flex';
+
+      $('timeDisplay').textContent = `${displayMs}ms`;
+      $('timeDisplay').style.display = 'flex';
+
+      $('pageTitle').textContent = `نتائج: "${$('qInput').value.trim()}"`;
+
+      // stats
+      const scores = hits.map(h => h._rankingScore || 0);
+      const topScore = scores.length ? Math.max(...scores) : 0;
+      const topHit = hits.find(h => (h._rankingScore || 0) === topScore);
+
+      $('statsRow').style.display = 'grid';
+      $('statHits').textContent = estimatedTotalHits;
+      $('statTop').textContent = topScore.toFixed(2);
+      $('statTopName').textContent = topHit?.Meal_Name_AR || topHit?.Meal_Name_EN || '—';
+      $('statThresh').textContent = thresh > 0 ? thresh.toFixed(2) : 'OFF';
+
+      if (thresh > 0) {
+        const wouldShow = hits.length;
+        $('statFiltered').textContent = `${wouldShow} نتيجة مرئية`;
+      } else {
+        $('statFiltered').textContent = 'بدون فلترة';
+      }
+
+      if (!hits.length) {
+        $('grid').innerHTML = `
+      <div class="state-box">
+        <div class="state-icon">🔍</div>
+        <div class="state-title">لا توجد نتائج</div>
+        <div class="state-sub">جرب رفع الـ Threshold أو تغيير الكويري — قد تكون النتائج محجوبة بسبب الـ threshold الحالي.</div>
+      </div>`;
+        return;
+      }
+
+      let html = '';
+
+      // filtered note
+      if (thresh > 0) {
+        html += `<div class="filtered-note">⬆ النتائج مفلترة — فقط الـ hits بسكور ≥ ${thresh.toFixed(2)} ظاهرة</div>`;
+      }
+
+      hits.forEach((h, i) => {
+        const score = h._rankingScore || 0;
+        const sc = scoreColor(score);
+        const pct = (score * 100).toFixed(0);
+        const name_ar = h.Meal_Name_AR || '';
+        const name_en = h.Meal_Name_EN || '';
+        const desc = h.Description_AR || h.Description_EN || '';
+        const rest = h.Restaurant_Name_AR || h.Restaurant_Name_EN || '';
+        const cat = h.Category_AR || h.Category_EN || '';
+        const price = h.Price ? `${parseFloat(h.Price).toFixed(0)} ر.س` : '';
+        const img = h.Image_URL || '';
+        const emoji = emojiForCategory(cat);
+        const delay = (i * 0.04).toFixed(2);
+
+        html += `
+    <div class="meal-card" style="animation-delay:${delay}s">
+      <div class="card-img-wrap">
+        ${img
+            ? `<img class="card-img" src="${img.replace(/&amp;/g, '&')}" alt="${name_ar}" onerror="this.parentNode.innerHTML='<div class=\\'card-img-placeholder\\'>${emoji}</div>'">`
+            : `<div class="card-img-placeholder">${emoji}</div>`
+          }
+        <div class="rank-badge">${i + 1}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${cat}</div>
+        <div class="card-title">${name_ar}</div>
+        ${name_en ? `<div class="card-title-en">${name_en}</div>` : ''}
+        <div class="card-restaurant">📍 ${rest}</div>
+        <div class="card-desc">${desc}</div>
+      </div>
+      <div class="card-footer">
+        <div class="card-price">${price}<span> ${price ? '· SAR' : ''}</span></div>
+        <div class="score-wrap">
+          <div class="score-val" style="color:${sc};background:${sc}18">${score.toFixed(3)}</div>
+          <div class="score-bar-mini"><div class="score-bar-fill" style="width:${pct}%;background:${sc}"></div></div>
+          <div class="threshold-note">score</div>
+        </div>
+      </div>
+    </div>`;
+      });
+
+      $('grid').innerHTML = html;
+    }
+  </script>
+</body>
+
+</html>
