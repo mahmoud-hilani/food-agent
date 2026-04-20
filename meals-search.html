@@ -454,13 +454,16 @@
       opacity: 0;
       transform: translateY(8px);
       animation: cardIn 0.35s ease forwards;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
+      z-index: 1;
     }
 
     .meal-card:hover {
       border-color: var(--border2);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+      transform: scale(1.05) translateY(-4px);
+      z-index: 20;
     }
 
     @keyframes cardIn {
@@ -737,6 +740,82 @@
       color: var(--accent);
       font-family: var(--mono);
     }
+
+    mark, em {
+      background: rgba(200, 80, 42, 0.15);
+      color: var(--accent);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    .meal-card {
+      position: relative;
+    }
+
+    .meal-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(4px);
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 1.5rem 1rem;
+      border-radius: var(--r2);
+      overflow-y: auto;
+      border: 1px solid var(--border2);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .meal-card:hover .meal-hover-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .hover-scroll {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hover-header {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+
+    .hover-grid {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 8px 12px;
+      font-size: 12px;
+    }
+
+    .hover-grid .hint {
+      color: var(--text3);
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .hover-grid .val {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hover-grid .desc {
+      color: var(--text2);
+      line-height: 1.5;
+      font-weight: 400;
+      font-size: 11px;
+    }
   </style>
 </head>
 
@@ -818,18 +897,16 @@
         <div style="display:flex;flex-direction:column;gap:8px">
           <div class="config-row">
             <label>Meilisearch URL</label>
-            <input type="text" id="urlInput" value="http://localhost:7700">
+            <input type="text" id="urlInput" value="http://localhost:7700" onblur="loadEmbedders()">
           </div>
           <div class="config-row">
             <label>API Key</label>
-            <input type="text" id="keyInput" placeholder="اختياري">
+            <input type="text" id="keyInput" placeholder="اختياري" onblur="loadEmbedders()">
           </div>
           <div class="config-row">
             <label>Embedder Model</label>
             <select id="embedderInput" style="background:var(--bg2); border:1px solid var(--border); border-radius:6px; padding:7px 10px; font-family:var(--mono); font-size:11px; color:var(--text2); outline:none; height:32px;">
-              <option value="default">default (Ollama)</option>
-              <!-- Add new embedders here in the future: -->
-              <!-- <option value="openai-embedder">OpenAI (Example)</option> -->
+              <option value="default">جاري التحميل...</option>
             </select>
           </div>
         </div>
@@ -877,6 +954,46 @@
 
   <script>
     const $ = id => document.getElementById(id);
+
+    async function loadEmbedders() {
+      const url = $('urlInput').value.trim().replace(/\/$/, '');
+      const key = $('keyInput').value.trim();
+      const headers = { 'Content-Type': 'application/json' };
+      if (key) headers['Authorization'] = `Bearer ${key}`;
+
+      const embedderInput = $('embedderInput');
+      const prevVal = embedderInput.value;
+
+      try {
+        const res = await fetch(`${url}/indexes/meals/settings/embedders`, { headers });
+        if (!res.ok) throw new Error('Cannot fetch embedders');
+        const data = await res.json();
+        
+        const keys = Object.keys(data || {});
+        if (keys.length > 0) {
+          embedderInput.innerHTML = '';
+          keys.forEach(k => {
+            const source = data[k].source || 'unknown';
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = `${k} (${source})`;
+            embedderInput.appendChild(opt);
+          });
+          if (keys.includes(prevVal)) {
+            embedderInput.value = prevVal;
+          }
+        } else {
+          embedderInput.innerHTML = '<option value="">لا يوجد Embedders</option>';
+        }
+      } catch (e) {
+        console.warn('Failed to load embedders dynamically, falling back to defaults', e);
+        if (embedderInput.options.length === 1 && embedderInput.options[0].value !== "default") {
+          embedderInput.innerHTML = '<option value="default">default (Ollama)</option>';
+        }
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadEmbedders);
 
     // sliders
     $('ratioSlider').addEventListener('input', e => {
@@ -950,7 +1067,10 @@
         hybrid: { semanticRatio: ratio, embedder: embedderName },
         limit,
         showRankingScore: true,
-        attributesToRetrieve: ['*']
+        attributesToRetrieve: ['*'],
+        attributesToHighlight: ['*'],
+        highlightPreTag: '<mark>',
+        highlightPostTag: '</mark>'
       };
 
       if (thresh > 0) body.rankingScoreThreshold = thresh;
@@ -1034,15 +1154,18 @@
         const score = h._rankingScore || 0;
         const sc = scoreColor(score);
         const pct = (score * 100).toFixed(0);
-        const name_ar = h.Meal_Name_AR || '';
-        const name_en = h.Meal_Name_EN || '';
-        const desc = h.Description_AR || h.Description_EN || '';
-        const rest = h.Restaurant_Name_AR || h.Restaurant_Name_EN || '';
-        const cat = h.Category_AR || h.Category_EN || '';
+        const f = h._formatted || h;
+        const name_ar = f.Meal_Name_AR || '';
+        const name_en = f.Meal_Name_EN || '';
+        const desc = f.Description_AR || f.Description_EN || '';
+        const rest = f.Restaurant_Name_AR || f.Restaurant_Name_EN || '';
+        const cat = f.Category_AR || f.Category_EN || '';
         const price = h.Price ? `${parseFloat(h.Price).toFixed(0)} ر.س` : '';
         const img = h.Image_URL || '';
-        const emoji = emojiForCategory(cat);
+        const emoji = emojiForCategory(h.Category_AR || h.Category_EN || '');
         const delay = (i * 0.04).toFixed(2);
+        
+        const rawJson = JSON.stringify(h, null, 2).replace(/"/g, '&quot;');
 
         html += `
     <div class="meal-card" style="animation-delay:${delay}s">
@@ -1066,6 +1189,22 @@
           <div class="score-val" style="color:${sc};background:${sc}18">${score.toFixed(3)}</div>
           <div class="score-bar-mini"><div class="score-bar-fill" style="width:${pct}%;background:${sc}"></div></div>
           <div class="threshold-note">score</div>
+        </div>
+      </div>
+      <div class="meal-hover-overlay">
+        <div class="hover-scroll">
+          <div class="hover-header">تفاصيل الوجبة كاملة</div>
+          <div class="hover-grid">
+            <div class="hint">المطعم:</div><div class="val">${f.Restaurant_Name_AR || ''}</div>
+            <div class="hint">المطعم (EN):</div><div class="val">${f.Restaurant_Name_EN || ''}</div>
+            <div class="hint">الاسم:</div><div class="val">${f.Meal_Name_AR || ''}</div>
+            <div class="hint">الاسم (EN):</div><div class="val">${f.Meal_Name_EN || ''}</div>
+            <div class="hint">القسم:</div><div class="val">${f.Category_AR || ''}</div>
+            <div class="hint">القسم (EN):</div><div class="val">${f.Category_EN || ''}</div>
+            <div class="hint">السعر:</div><div class="val">${h.Price || ''} ر.س</div>
+            <div class="hint">الوصف:</div><div class="val desc">${f.Description_AR || ''}</div>
+            <div class="hint">الوصف (EN):</div><div class="val desc">${f.Description_EN || ''}</div>
+          </div>
         </div>
       </div>
     </div>`;
