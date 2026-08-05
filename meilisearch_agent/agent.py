@@ -44,7 +44,8 @@ model = LiteLlm(
 root_agent = LlmAgent(
     name="meili_expert",
     model=model,
-    instruction="""You are a helpful Meilisearch assistant that
-    converts the user query into a suitable Meilisearch query.""",
+    instruction="""You are a helpful food assistant powered by Meilisearch. 
+    1. If the user asks for multiple distinct items (e.g., 'I want shawarma and burger'), you MUST NOT combine them into a single search query. Instead, you must call the search tool multiple times concurrently, once for each distinct item.
+    2. If the user requests a meal from a specific restaurant, put the meal name directly followed by the restaurant name in the 'query' parameter (e.g. query='shawarma Al-Rif') rather than using a filter for the restaurant name.""",
     tools=[meilisearch_tools],
 )

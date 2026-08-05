@@ -1,0 +1,32 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.41.0 # ← نسخة ثابتة، لا تتغير
+    container_name: meilisearch_app
+    restart: always # ← يرجع تلقائياً لو وقع
+    ports:
+      - "7700:7700"
+    environment:
+      - MEILI_ENV=development
+      - MEILI_EXPERIMENTAL_ALLOWED_IP_NETWORKS=any
+      - MEILI_TRUSTED_HOSTS=*
+      - MEILI_SNAPSHOT_DIR=/meili_data/snapshots # where to write
+      # - TMPDIR=/meili_data/tmp # ← this is the fix
+      # - MEILI_MASTER_KEY=your-secret-key   # ← ضروري للـ production
+    command: meilisearch --schedule-snapshot # activates snapshot engine
+    volumes:
+      # - meili_db_volume:/meili_data 
+      # 2. مجلد النسخ الاحتياطية: نربطه بمجلد test الموجود على الويندوز
+      - ./meili_data:/meili_data # - ./test:/meili_data           # ← البيانات
+      # - ./meili_data/dumps:/meili_data/dumps  
+      # command: meilisearch --import-dump /meili_data/dumps/20260403-201837040.dump
+      # ← الـ dumps
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:7700/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# volumes:
+#   meili_db_volume:

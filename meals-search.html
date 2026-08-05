@@ -897,11 +897,11 @@
         <div style="display:flex;flex-direction:column;gap:8px">
           <div class="config-row">
             <label>Meilisearch URL</label>
-            <input type="text" id="urlInput" value="http://localhost:7700" onblur="loadEmbedders()">
+            <input type="text" id="urlInput" value="https://m-hilani-melisearch.hf.space" onblur="loadEmbedders()">
           </div>
           <div class="config-row">
             <label>API Key</label>
-            <input type="text" id="keyInput" placeholder="اختياري" onblur="loadEmbedders()">
+            <input type="text" id="keyInput" value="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" placeholder="اختياري" onblur="loadEmbedders()">
           </div>
           <div class="config-row">
             <label>Embedder Model</label>
@@ -953,7 +953,35 @@
   </div>
 
   <script>
+    const index = 'meal';
     const $ = id => document.getElementById(id);
+
+    async function loadEnv() {
+      const paths = ['.env', 'meilisearch_agent/.env', '../.env'];
+      for (const path of paths) {
+        try {
+          const res = await fetch(path);
+          if (!res.ok) continue;
+          const text = await res.text();
+          const env = {};
+          text.split('\n').forEach(line => {
+            const trimmed = line.trim();
+            if (trimmed && !trimmed.startsWith('#')) {
+              const [key, ...valParts] = trimmed.split('=');
+              if (key && valParts.length > 0) {
+                env[key.trim()] = valParts.join('=').trim().replace(/^["']|["']$/g, '');
+              }
+            }
+          });
+
+          if (env['MEILI_HOST']) $('urlInput').value = env['MEILI_HOST'];
+          if (env['MEILI_API_KEY']) $('keyInput').value = env['MEILI_API_KEY'];
+          break;
+        } catch (e) {
+          // ignore fetch errors
+        }
+      }
+    }
 
     async function loadEmbedders() {
       const url = $('urlInput').value.trim().replace(/\/$/, '');
@@ -965,7 +993,7 @@
       const prevVal = embedderInput.value;
 
       try {
-        const res = await fetch(`${url}/indexes/meals/settings/embedders`, { headers });
+        const res = await fetch(`${url}/indexes/${index}/settings/embedders`, { headers });
         if (!res.ok) throw new Error('Cannot fetch embedders');
         const data = await res.json();
         
@@ -993,7 +1021,10 @@
       }
     }
 
-    window.addEventListener('DOMContentLoaded', loadEmbedders);
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadEnv();
+      await loadEmbedders();
+    });
 
     // sliders
     $('ratioSlider').addEventListener('input', e => {
@@ -1077,7 +1108,7 @@
 
       try {
         const t0 = Date.now();
-        const res = await fetch(`${url}/indexes/meals/search`, { method: 'POST', headers, body: JSON.stringify(body) });
+        const res = await fetch(`${url}/indexes/${index}/search`, { method: 'POST', headers, body: JSON.stringify(body) });
         const ms = Date.now() - t0;
 
         if (!res.ok) {
@@ -1093,7 +1124,7 @@
       <div class="err-box">
         <div class="err-title">تعذّر الاتصال بـ Meilisearch</div>
         <div class="err-msg">${err.message}</div>
-        <div style="font-size:11px;color:var(--text3);margin-top:8px">${url}/indexes/meals/search</div>
+        <div style="font-size:11px;color:var(--text3);margin-top:8px">${url}/indexes/${index}/search</div>
       </div>`;
       } finally {
         $('searchBtn').disabled = false;
@@ -1123,7 +1154,7 @@
       $('statsRow').style.display = 'grid';
       $('statHits').textContent = estimatedTotalHits;
       $('statTop').textContent = topScore.toFixed(2);
-      $('statTopName').textContent = topHit?.Meal_Name_AR || topHit?.Meal_Name_EN || '—';
+      $('statTopName').textContent = topHit?.meal_name_ar || topHit?.meal_name_en || '—';
       $('statThresh').textContent = thresh > 0 ? thresh.toFixed(2) : 'OFF';
 
       if (thresh > 0) {
@@ -1155,14 +1186,18 @@
         const sc = scoreColor(score);
         const pct = (score * 100).toFixed(0);
         const f = h._formatted || h;
-        const name_ar = f.Meal_Name_AR || '';
-        const name_en = f.Meal_Name_EN || '';
-        const desc = f.Description_AR || f.Description_EN || '';
-        const rest = f.Restaurant_Name_AR || f.Restaurant_Name_EN || '';
-        const cat = f.Category_AR || f.Category_EN || '';
-        const price = h.Price ? `${parseFloat(h.Price).toFixed(0)} ر.س` : '';
-        const img = h.Image_URL || '';
-        const emoji = emojiForCategory(h.Category_AR || h.Category_EN || '');
+        const name_ar = f.meal_name_ar || '';
+        const name_en = f.meal_name_en || '';
+        const desc = f.description_ar || f.description_en || '';
+        const rest = f.restaurant_name_ar || f.restaurant_name_en || '';
+        const cat = f.category_ar || f.category_en || '';
+        const price = h.price ? `${parseFloat(h.price).toFixed(0)} ر.س` : '';
+        const img = h.image_url || '';
+        const emoji = emojiForCategory(h.category_ar || h.category_en || '');
+        const rating = h.rating ? parseFloat(h.rating).toFixed(2) : '—';
+        const avg_rating = h.average_rating ? parseFloat(h.average_rating).toFixed(1) : '—';
+        const rating_count = h.rating_count || 0;
+        const geo = h._geo ? `${parseFloat(h._geo.lat).toFixed(4)}, ${parseFloat(h._geo.lng).toFixed(4)}` : '—';
         const delay = (i * 0.04).toFixed(2);
         
         const rawJson = JSON.stringify(h, null, 2).replace(/"/g, '&quot;');
@@ -1180,7 +1215,7 @@
         <div class="card-category">${cat}</div>
         <div class="card-title">${name_ar}</div>
         ${name_en ? `<div class="card-title-en">${name_en}</div>` : ''}
-        <div class="card-restaurant">📍 ${rest}</div>
+        <div class="card-restaurant">📍 ${rest} <span style="font-size:10px; color:var(--text3); margin-right:6px">⭐ ${avg_rating} (${rating_count})</span></div>
         <div class="card-desc">${desc}</div>
       </div>
       <div class="card-footer">
@@ -1195,15 +1230,17 @@
         <div class="hover-scroll">
           <div class="hover-header">تفاصيل الوجبة كاملة</div>
           <div class="hover-grid">
-            <div class="hint">المطعم:</div><div class="val">${f.Restaurant_Name_AR || ''}</div>
-            <div class="hint">المطعم (EN):</div><div class="val">${f.Restaurant_Name_EN || ''}</div>
-            <div class="hint">الاسم:</div><div class="val">${f.Meal_Name_AR || ''}</div>
-            <div class="hint">الاسم (EN):</div><div class="val">${f.Meal_Name_EN || ''}</div>
-            <div class="hint">القسم:</div><div class="val">${f.Category_AR || ''}</div>
-            <div class="hint">القسم (EN):</div><div class="val">${f.Category_EN || ''}</div>
-            <div class="hint">السعر:</div><div class="val">${h.Price || ''} ر.س</div>
-            <div class="hint">الوصف:</div><div class="val desc">${f.Description_AR || ''}</div>
-            <div class="hint">الوصف (EN):</div><div class="val desc">${f.Description_EN || ''}</div>
+            <div class="hint">المطعم:</div><div class="val">${f.restaurant_name_ar || ''}</div>
+            <div class="hint">المطعم (EN):</div><div class="val">${f.restaurant_name_en || ''}</div>
+            <div class="hint">الاسم:</div><div class="val">${f.meal_name_ar || ''}</div>
+            <div class="hint">الاسم (EN):</div><div class="val">${f.meal_name_en || ''}</div>
+            <div class="hint">القسم:</div><div class="val">${f.category_ar || ''}</div>
+            <div class="hint">القسم (EN):</div><div class="val">${f.category_en || ''}</div>
+            <div class="hint">السعر:</div><div class="val">${h.price || ''} ر.س</div>
+            <div class="hint">التقييم:</div><div class="val" style="font-size:11px">⭐ ${avg_rating} (${rating_count}) | Bayesian: ${rating}</div>
+            <div class="hint">الإحداثيات:</div><div class="val" style="font-size:11px; font-family:var(--mono)">📍 ${geo}</div>
+            <div class="hint">الوصف:</div><div class="val desc">${f.description_ar || ''}</div>
+            <div class="hint">الوصف (EN):</div><div class="val desc">${f.description_en || ''}</div>
           </div>
         </div>
       </div>
