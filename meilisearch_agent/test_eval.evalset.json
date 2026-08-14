@@ -1,0 +1,289 @@
+{
+  "eval_set_id": "test_eval",
+  "name": "test_eval",
+  "eval_cases": [
+    {
+      "eval_id": "1",
+      "conversation": [
+        {
+          "invocation_id": "e-f9f06baa-c692-4bfb-b914-73030f7dcea1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "اريد برغر لحم"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "إليك بعض خيارات **برغر لحم** المتاحة:\n\n| الوجبة | السعر | المطعم |\n|--------|-------|--------|\n| تريبل هوميسايد سلايدرز (لحم بقري) | 60 ر.س | مطعم وينجسترز |\n| برجر بيف سيجنتشر | 33 ر.س | واسطة كافيه |\n| برجر لحم بقري مشوي | 35 ر.س | واسطة كافيه |\n| برجر لحم بقري بالكمأة | 37 ر.س | واسطة كافيه |\n| دبس الرمان برجر (سنجل) | 39.2 ر.س | بوب برجر |\n\nهل تريد أن أفلتر النتائج حسب الميزانية، أو تبحث عن خيار آخر؟ 😊"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "- "
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_00_f58r8cAu2dgG5J4V5rLS7146",
+                        "args": {
+                          "query": "برغر لحم"
+                        },
+                        "name": "search_meals"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_00_f58r8cAu2dgG5J4V5rLS7146",
+                        "name": "search_meals",
+                        "response": {
+                          "results": [
+                            {
+                              "name": "تريبل هوميسايد سلايدرز (لحم بقري)",
+                              "price": 60.0,
+                              "restaurant": "مطعم وينجسترز"
+                            },
+                            {
+                              "name": "برجر بيف سيجنتشر",
+                              "price": 33.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "برجر لحم بقري مشوي",
+                              "price": 35.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "برجر لحم بقري بالكمأة",
+                              "price": 37.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "دبس الرمان برجر (سنجل)",
+                              "price": 39.2,
+                              "restaurant": "بوب برجر"
+                            }
+                          ],
+                          "count": 5
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1786650947.8584707
+        }
+      ],
+      "session_input": {
+        "app_name": "meilisearch_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1786651880.0210967
+    },
+    {
+      "eval_id": "caseeaf153",
+      "conversation": [
+        {
+          "invocation_id": "e-f9f06baa-c692-4bfb-b914-73030f7dcea1",
+          "user_content": {
+            "parts": [
+              {
+                "text": "اريد برغر لحم"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "إليك بعض خيارات **برغر لحم** المتاحة:\n\n| الوجبة | السعر | المطعم |\n|--------|-------|--------|\n| تريبل هوميسايد سلايدرز (لحم بقري) | 60 ر.س | مطعم وينجسترز |\n| برجر بيف سيجنتشر | 33 ر.س | واسطة كافيه |\n| برجر لحم بقري مشوي | 35 ر.س | واسطة كافيه |\n| برجر لحم بقري بالكمأة | 37 ر.س | واسطة كافيه |\n| دبس الرمان برجر (سنجل) | 39.2 ر.س | بوب برجر |\n\nهل تريد أن أفلتر النتائج حسب الميزانية، أو تبحث عن خيار آخر؟ 😊"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "text": "- "
+                    },
+                    {
+                      "function_call": {
+                        "id": "call_00_f58r8cAu2dgG5J4V5rLS7146",
+                        "args": {
+                          "query": "برغر لحم"
+                        },
+                        "name": "search_meals"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_00_f58r8cAu2dgG5J4V5rLS7146",
+                        "name": "search_meals",
+                        "response": {
+                          "results": [
+                            {
+                              "name": "تريبل هوميسايد سلايدرز (لحم بقري)",
+                              "price": 60.0,
+                              "restaurant": "مطعم وينجسترز"
+                            },
+                            {
+                              "name": "برجر بيف سيجنتشر",
+                              "price": 33.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "برجر لحم بقري مشوي",
+                              "price": 35.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "برجر لحم بقري بالكمأة",
+                              "price": 37.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "دبس الرمان برجر (سنجل)",
+                              "price": 39.2,
+                              "restaurant": "بوب برجر"
+                            }
+                          ],
+                          "count": 5
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1786650947.8584707
+        },
+        {
+          "invocation_id": "e-03e853ff-9de8-4cea-8f18-95444b29ec4d",
+          "user_content": {
+            "parts": [
+              {
+                "text": "اريد اغلى ناجيتس"
+              }
+            ],
+            "role": "user"
+          },
+          "final_response": {
+            "parts": [
+              {
+                "text": "إليك أغلى خيارات **ناجيتس** المتاحة، مرتبة من الأعلى سعراً للأقل:\n\n| الوجبة | السعر | المطعم |\n|--------|-------|--------|\n| وجبة ناجتس للأطفال | 30 ر.س | واسطة كافيه |\n| وجبة ناجتس دجاج للأطفال | 29 ر.س | ج ج تشيكن |\n| دجاج ناجتس مع البطاطا | 28 ر.س | كافتيريا ماجيك شريمب |\n| ناجتس الدجاج | 26 ر.س | بيج سموك برجر |\n| تشيكن ستار ناجتس قطع 6 | 12 ر.س | هارديز |\n\nأغلى ناجيتس هي **وجبة ناجتس للأطفال** من **واسطة كافيه** بسعر **30 ر.س**. هل تريد مزيداً من التفاصيل؟ 😊"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediate_data": {
+            "invocation_events": [
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "function_call": {
+                        "id": "call_00_9jf5HxTyHNslaWmUFnlP0675",
+                        "args": {
+                          "query": "ناجيتس",
+                          "sort": "price:desc"
+                        },
+                        "name": "search_meals"
+                      }
+                    }
+                  ],
+                  "role": "model"
+                }
+              },
+              {
+                "author": "meili_expert",
+                "content": {
+                  "parts": [
+                    {
+                      "function_response": {
+                        "id": "call_00_9jf5HxTyHNslaWmUFnlP0675",
+                        "name": "search_meals",
+                        "response": {
+                          "results": [
+                            {
+                              "name": "وجبة ناجتس للأطفال",
+                              "price": 30.0,
+                              "restaurant": "واسطة كافيه"
+                            },
+                            {
+                              "name": "ناجتس الدجاج",
+                              "price": 26.0,
+                              "restaurant": "بيج سموك برجر"
+                            },
+                            {
+                              "name": "وجبة ناجتس دجاج للأطفال",
+                              "price": 29.0,
+                              "restaurant": "ج ج تشيكن"
+                            },
+                            {
+                              "name": "تشيكن ستار ناجتس قطع 6",
+                              "price": 12.0,
+                              "restaurant": "هارديز"
+                            },
+                            {
+                              "name": "دجاج ناجتس مع البطاطا",
+                              "price": 28.0,
+                              "restaurant": "كافتيريا ماجيك شريمب"
+                            }
+                          ],
+                          "count": 5
+                        }
+                      }
+                    }
+                  ],
+                  "role": "user"
+                }
+              }
+            ]
+          },
+          "creation_timestamp": 1786652176.1171432
+        }
+      ],
+      "session_input": {
+        "app_name": "meilisearch_agent",
+        "user_id": "user"
+      },
+      "creation_timestamp": 1786652598.4378092
+    }
+  ],
+  "creation_timestamp": 1786651851.9275174
+}

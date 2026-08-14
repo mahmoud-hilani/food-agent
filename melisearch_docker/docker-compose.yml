@@ -10,13 +10,15 @@ services:
       - MEILI_EXPERIMENTAL_ALLOWED_IP_NETWORKS=any
       - MEILI_TRUSTED_HOSTS=*
       - MEILI_SNAPSHOT_DIR=/meili_data/snapshots # where to write
-      # - TMPDIR=/meili_data/tmp # ← this is the fix
+      - HF_HOME=/hf_cache                        # ← use pre-downloaded model
+      # - TMPDIR=/meili_data/tmp
       # - MEILI_MASTER_KEY=your-secret-key   # ← ضروري للـ production
     command: meilisearch --schedule-snapshot # activates snapshot engine
     volumes:
       # - meili_db_volume:/meili_data 
       # 2. مجلد النسخ الاحتياطية: نربطه بمجلد test الموجود على الويندوز
       - ./meili_data:/meili_data # - ./test:/meili_data           # ← البيانات
+      - ./hf_cache:/hf_cache                     # ← pre-downloaded HF model
       # - ./meili_data/dumps:/meili_data/dumps  
       # command: meilisearch --import-dump /meili_data/dumps/20260403-201837040.dump
       # ← الـ dumps
